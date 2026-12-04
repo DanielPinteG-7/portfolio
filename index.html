@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel Pinteño Guerra, web developer</title>
+  <meta name="description" content="Portfolio of Daniel Pinteño Guerra, Web Application Development student in Jerez de la Frontera, Spain. Projects, experience and contact.">
+  <meta property="og:title" content="Daniel Pinteño Guerra, web developer">
+  <meta property="og:description" content="Web Application Development student. Projects, experience and contact.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1424">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuente: Schibsted Grotesk (Google Fonts, licencia OFL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Marca que hay JavaScript: así las animaciones de aparición solo se aplican si funcionan -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="es">Saltar al contenido</span></a>
+  <!-- Barra de progreso de lectura -->
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Piezas de ajedrez dibujadas a mano en SVG (diseño propio, sin licencias de terceros).
+       Cada pieza es un <symbol> que luego se reutiliza con <use>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="base" viewBox="0 0 45 45"><rect x="10.5" y="34" width="24" height="5" rx="1.5"/></symbol>
+      <symbol id="p-P" viewBox="0 0 45 45">
+        <use href="#base"/>
+        <path d="M16.5 34 L19.5 22 h6 L28.5 34 Z"/>
+        <circle cx="22.5" cy="16" r="6"/>
+      </symbol>
+      <symbol id="p-R" viewBox="0 0 45 45">
+        <use href="#base"/>
+        <path d="M15 34 V18 h15 V34 Z"/>
+        <path d="M12.5 10 h4.5 v3 h3 v-3 h5 v3 h3 v-3 h4.5 v8 h-20 Z"/>
+      </symbol>
+      <symbol id="p-B" viewBox="0 0 45 45">
+        <use href="#base"/>
+        <path d="M15.5 34 C15.5 26 17 19 22.5 11.5 C28 19 29.5 26 29.5 34 Z"/>
+        <circle cx="22.5" cy="8.5" r="2.6"/>
+        <path d="M24.5 18 L20.5 24" class="cut"/>
+      </symbol>
+      <symbol id="p-N" viewBox="0 0 45 45">
+        <use href="#base"/>
+        <path d="M14 34 L15 26 L21.5 20.5 L15 22.5 L12 18.5 L19.5 10 L23 7.5 L27.5 8.5 C32.5 13 34 22 31.5 34 Z"/>
+        <circle cx="21.5" cy="13.5" r="1.4" class="eye"/>
+      </symbol>
+      <symbol id="p-Q" viewBox="0 0 45 45">
+        <use href="#base"/>
+        <path d="M15 34 L12.5 15.5 L18 24 L22.5 11 L27 24 L32.5 15.5 L30 34 Z"/>
+        <circle cx="12.5" cy="13" r="2.3"/>
+        <circle cx="22.5" cy="8.5" r="2.3"/>
+        <circle cx="32.5" cy="13" r="2.3"/>
+      </symbol>
+      <symbol id="p-K" viewBox="0 0 45 45">
+        <use href="#base"/>
+        <path d="M15 34 L13.5 20 Q22.5 14.5 31.5 20 L30 34 Z"/>
+        <path d="M21.25 4.5 h2.5 v3.5 h3.5 v2.5 h-3.5 v5 h-2.5 v-5 h-3.5 v-2.5 h3.5 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== CABECERA ===== -->
+  <header class="header">
+    <div class="wrap header__inner">
+      <a href="#top" class="brand" aria-label="Daniel Pinteño Guerra">DP</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about"><span data-l="en">About</span><span data-l="es">Sobre mí</span></a>
+        <a href="#projects"><span data-l="en">Projects</span><span data-l="es">Proyectos</span></a>
+        <a href="#journey"><span data-l="en">Experience</span><span data-l="es">Trayectoria</span></a>
+        <a href="#contact"><span data-l="en">Contact</span><span data-l="es">Contacto</span></a>
+      </nav>
+      <!-- Cambio de idioma (lo gestiona js/main.js) -->
+      <button class="lang" id="langToggle" type="button" aria-label="Cambiar a español">ES</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== INICIO ===== -->
+    <section class="hero" id="top">
+      <!-- Suelo de ajedrez en perspectiva, dibujado en canvas (js/effects.js) -->
+      <canvas class="hero__floor" id="floor" aria-hidden="true"></canvas>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__name"><span class="line"><span>Daniel</span></span><span class="line"><span>Pinteño Guerra</span></span></h1>
+          <p class="hero__role intro" style="--d: .55s">
+            <span data-l="en">Web developer in training, based in Jerez de la Frontera, Spain.</span>
+            <span data-l="es">Desarrollador web en formación, en Jerez de la Frontera.</span>
+          </p>
+          <p class="hero__lead intro" style="--d: .7s">
+            <span data-l="en">Second-year Web Application Development student. I like building web apps that solve real problems, and right now I'm working on TFG-chess, a platform for learning chess, and on the website of a church in Jerez.</span>
+            <span data-l="es">Estudiante de segundo de Desarrollo de Aplicaciones Web. Me gusta crear aplicaciones web que resuelvan problemas reales, y ahora mismo trabajo en TFG-chess, una plataforma para aprender ajedrez, y en la web de una iglesia de Jerez.</span>
+          </p>
+          <div class="hero__actions intro" style="--d: .85s">
+            <a class="btn btn--brass" href="#projects"><span data-l="en">See projects</span><span data-l="es">Ver proyectos</span></a>
+            <a class="btn btn--line" href="mailto:pg7daniel@gmail.com"><span data-l="en">Email me</span><span data-l="es">Escríbeme</span></a>
+          </div>
+        </div>
+
+        <!-- Tablero animado: reproduce la Partida de la Ópera (Morphy, 1858) -->
+        <figure class="game intro" style="--d: .4s">
+          <div class="board" id="board" data-tilt role="img" aria-label="Animated chessboard replaying the Opera Game, Paul Morphy, Paris 1858"></div>
+          <figcaption class="game__caption">
+            <div class="game__head">
+              <p class="game__title">
+                <span data-l="en">The Opera Game, Paul Morphy, Paris 1858</span>
+                <span data-l="es">La Partida de la Ópera, Paul Morphy, París 1858</span>
+              </p>
+              <button class="game__replay" id="replay" type="button">
+                <span data-l="en">Replay</span><span data-l="es">Repetir</span>
+              </button>
+            </div>
+            <ol class="moves" id="moves" aria-label="Moves"></ol>
+            <p class="game__note">
+              <span data-l="en">Pieces drawn in SVG and moved with plain JavaScript.</span>
+              <span data-l="es">Piezas dibujadas en SVG y movidas con JavaScript, sin librerías.</span>
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Cinta con las tecnologías (se duplica para que el bucle no tenga cortes) -->
+    <div class="ticker" aria-label="Technologies">
+      <ul class="ticker__track"><li>JavaScript</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-K"></use></svg></li><li>PHP</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-Q"></use></svg></li><li>React</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-R"></use></svg></li><li>Java</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-B"></use></svg></li><li>SQL</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-N"></use></svg></li><li>MariaDB</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-P"></use></svg></li><li>Docker</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-K"></use></svg></li><li>Git</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-Q"></use></svg></li><li>HTML</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-R"></use></svg></li><li>CSS</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-B"></use></svg></li><li>Vite</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-N"></use></svg></li><li>WordPress</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-P"></use></svg></li><li>Linux</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-K"></use></svg></li></ul>
+      <ul class="ticker__track" aria-hidden="true"><li>JavaScript</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-K"></use></svg></li><li>PHP</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-Q"></use></svg></li><li>React</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-R"></use></svg></li><li>Java</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-B"></use></svg></li><li>SQL</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-N"></use></svg></li><li>MariaDB</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-P"></use></svg></li><li>Docker</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-K"></use></svg></li><li>Git</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-Q"></use></svg></li><li>HTML</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-R"></use></svg></li><li>CSS</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-B"></use></svg></li><li>Vite</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-N"></use></svg></li><li>WordPress</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-P"></use></svg></li><li>Linux</li><li class="sep"><svg viewBox="0 0 45 45"><use href="#p-K"></use></svg></li></ul>
+    </div>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div data-reveal>
+          <h2 class="h2" data-reveal><span data-l="en">About me</span><span data-l="es">Sobre mí</span></h2>
+          <p class="prose">
+            <span data-l="en">I'm in my second year of the Higher VET in Web Application Development at CDP José Cabrera, Trebujena. I started with Java and SQL and moved into the web: PHP, JavaScript, HTML and CSS, and React for my final project. I like simple solutions that I can explain, test and maintain.</span>
+            <span data-l="es">Estoy en segundo del CFGS de Desarrollo de Aplicaciones Web en el CDP José Cabrera de Trebujena. Empecé con Java y SQL y pasé a la web: PHP, JavaScript, HTML y CSS, y React para mi proyecto final. Me gustan las soluciones sencillas que puedo explicar, probar y mantener.</span>
+          </p>
+          <p class="prose">
+            <span data-l="en">Before programming full time I worked in technical support and telephone sales, and I taught chess in English to primary school children. All three taught me to listen first, find the real problem and explain things clearly.</span>
+            <span data-l="es">Antes de dedicarme a programar trabajé en soporte técnico y en ventas por teléfono, y di clases de ajedrez en inglés a niños de primaria. Las tres cosas me enseñaron a escuchar primero, encontrar el problema real y explicarme con claridad.</span>
+          </p>
+        </div>
+
+        <dl class="skills" data-reveal style="--d: .15s">
+          <div class="skills__row">
+            <dt><span data-l="en">Languages</span><span data-l="es">Lenguajes</span></dt>
+            <dd>JavaScript, PHP, Java, SQL, PL/SQL, HTML, CSS</dd>
+          </div>
+          <div class="skills__row">
+            <dt><span data-l="en">Frameworks</span><span data-l="es">Frameworks</span></dt>
+            <dd><span data-l="en">React and Vite; basics of Angular and Python</span><span data-l="es">React y Vite; nociones de Angular y Python</span></dd>
+          </div>
+          <div class="skills__row">
+            <dt><span data-l="en">Databases</span><span data-l="es">Bases de datos</span></dt>
+            <dd>MariaDB, MySQL, Oracle</dd>
+          </div>
+          <div class="skills__row">
+            <dt><span data-l="en">Tools</span><span data-l="es">Herramientas</span></dt>
+            <dd><span data-l="en">Git and GitHub, Docker, WordPress, Linux terminal</span><span data-l="es">Git y GitHub, Docker, WordPress, terminal de Linux</span></dd>
+          </div>
+          <div class="skills__row">
+            <dt><span data-l="en">Editors</span><span data-l="es">Entornos</span></dt>
+            <dd>Visual Studio Code, NetBeans, Eclipse</dd>
+          </div>
+          <div class="skills__row">
+            <dt><span data-l="en">Spoken</span><span data-l="es">Idiomas</span></dt>
+            <dd><span data-l="en">Spanish (native), English (C1)</span><span data-l="es">Español (nativo), inglés (C1)</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== PROYECTOS ===== -->
+    <section class="section section--paper2" id="projects">
+      <div class="wrap">
+        <h2 class="h2" data-reveal><span data-l="en">Projects</span><span data-l="es">Proyectos</span></h2>
+
+        <!-- Proyecto 1: TFG-chess (texto de C:\portfolio-assets\tfg-chess\descripcion.md) -->
+        <article class="feature" data-reveal data-spot>
+          <header class="feature__head">
+            <div>
+              <h3 class="feature__title">TFG-chess</h3>
+              <p class="feature__sub"><span data-l="en">Final degree project, Web Application Development</span><span data-l="es">Proyecto final del CFGS de Desarrollo de Aplicaciones Web</span></p>
+            </div>
+            <span class="status"><span data-l="en">In development</span><span data-l="es">En desarrollo</span></span>
+          </header>
+
+          <p class="feature__intro">
+            <span data-l="en">A web platform for learning and practising chess, inspired by chess.com but simpler. It brings together puzzles by level, an openings explorer, progress through experience and levels, and tools for teachers to run their class and organise tournaments.</span>
+            <span data-l="es">Una plataforma web para aprender y practicar ajedrez, inspirada en chess.com pero más sencilla. Reúne problemas por niveles, un explorador de aperturas, progreso con experiencia y niveles, y herramientas para que un profesor organice su clase y prepare torneos.</span>
+          </p>
+
+          <ul class="figures">
+            <li><strong class="count" data-to="50000">50,000</strong><span data-l="en">real puzzles in five levels</span><span data-l="es">problemas reales en cinco niveles</span></li>
+            <li><strong class="count" data-to="3800" data-plus>3,800+</strong><span data-l="en">openings and variations</span><span data-l="es">aperturas y variantes</span></li>
+            <li><strong class="count" data-to="3">3</strong><span data-l="en">roles: player, teacher, admin</span><span data-l="es">roles: jugador, profesor, administrador</span></li>
+            <li><strong>1–500</strong><span data-l="en">account levels earned with XP</span><span data-l="es">niveles de cuenta que se suben con XP</span></li>
+          </ul>
+
+          <h4 class="h4"><span data-l="en">Working today</span><span data-l="es">Funciona hoy</span></h4>
+          <dl class="features">
+            <div>
+              <dt><span data-l="en">Accounts and roles</span><span data-l="es">Cuentas y roles</span></dt>
+              <dd><span data-l="en">Sign up and log in as player, teacher or admin. New players rate their puzzle skill so their starting score fits.</span><span data-l="es">Registro e inicio de sesión como jugador, profesor o administrador. Al registrarse, cada jugador indica su nivel y su puntuación inicial se ajusta.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Puzzles by level</span><span data-l="es">Problemas por niveles</span></dt>
+              <dd><span data-l="en">Real puzzles from Beginner to Expert, played by dragging or clicking. Retry after a mistake, or watch the solution move by move.</span><span data-l="es">Problemas reales de Iniciación a Experto, que se juegan arrastrando o pulsando. Puedes reintentar o ver la solución jugada a jugada.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Openings</span><span data-l="es">Aperturas</span></dt>
+              <dd><span data-l="en">Families and variations with search by name or code, shown on the board with links to the previous and following lines.</span><span data-l="es">Familias y variantes con buscador por nombre o código, en el tablero y con enlaces a la línea anterior y a las siguientes.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Progress</span><span data-l="es">Progreso</span></dt>
+              <dd><span data-l="en">Each solved puzzle gives XP, more for harder ones, and an Elo-style puzzle rating goes up or down with every attempt.</span><span data-l="es">Cada problema resuelto da XP, más cuanto más difícil, y una puntuación tipo Elo sube o baja con cada intento.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Daily puzzle</span><span data-l="es">Problema del día</span></dt>
+              <dd><span data-l="en">One hard puzzle a day, the same for everyone, with a big XP reward. Unlocks at level 10 and keeps an archive.</span><span data-l="es">Un problema difícil al día, el mismo para todos, con gran recompensa de XP. Se desbloquea en el nivel 10 y tiene archivo.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Class groups</span><span data-l="es">Grupos de clase</span></dt>
+              <dd><span data-l="en">Teachers create groups with a join code and follow each student's level, XP, rating and solved puzzles.</span><span data-l="es">El profesor crea grupos con un código y sigue el nivel, la XP, la puntuación y los problemas de cada alumno.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Tournaments</span><span data-l="es">Torneos</span></dt>
+              <dd><span data-l="en">Timed puzzle tournaments with a live leaderboard and prizes, including custom ones with positions the teacher sets up on the board.</span><span data-l="es">Torneos de problemas con horario, clasificación en directo y premios, también personalizados con posiciones que prepara el profesor.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Prize wheel</span><span data-l="es">Ruleta e inventario</span></dt>
+              <dd><span data-l="en">Vouchers earned by playing, never with real money, spin an animated wheel that shows the odds of each rarity. Prizes go to an inventory.</span><span data-l="es">Los vales se ganan jugando, nunca con dinero real, y se gastan en una ruleta animada que muestra las probabilidades. Los premios van al inventario.</span></dd>
+            </div>
+          </dl>
+
+          <div class="feature__foot">
+            <div>
+              <h4 class="h4"><span data-l="en">Coming next</span><span data-l="es">Próximamente</span></h4>
+              <ul class="next">
+                <li><span data-l="en">Full customisation of boards, pieces and backgrounds, plus titles and frames unlocked by level</span><span data-l="es">Personalización completa de tableros, piezas y fondos, con títulos y marcos que se desbloquean por nivel</span></li>
+                <li><span data-l="en">1 vs 1 games with clock, replay and PGN download</span><span data-l="es">Partidas 1 contra 1 con reloj, repetición y descarga en PGN</span></li>
+                <li><span data-l="en">Play against the computer with my own chess engine</span><span data-l="es">Jugar contra el ordenador con un motor de ajedrez propio</span></li>
+                <li><span data-l="en">A redesigned interface with player profiles and statistics</span><span data-l="es">Un diseño renovado con perfil de jugador y estadísticas</span></li>
+              </ul>
+            </div>
+            <div class="feature__meta">
+              <h4 class="h4"><span data-l="en">Built with</span><span data-l="es">Hecho con</span></h4>
+              <p>PHP, React, Vite, MariaDB, Docker, JWT</p>
+              <p class="small">
+                <span data-l="en">Puzzles from the Lichess open database (CC0). First public version planned for January 2027, final delivery in May–June 2027.</span>
+                <span data-l="es">Problemas de la base de datos abierta de Lichess (CC0). Primera versión pública prevista para enero de 2027 y entrega final en mayo-junio de 2027.</span>
+              </p>
+              <!-- Cuando esté publicada: cambiar este span por <a class="btn btn--navy" href="URL"> -->
+              <span class="btn btn--off" aria-disabled="true"><span data-l="en">Live demo in January 2027</span><span data-l="es">Demo en enero de 2027</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Odres Nuevos (texto de C:\portfolio-assets\odres-nuevos\descripcion.md) -->
+        <article class="feature feature--second" data-reveal data-spot>
+          <header class="feature__head">
+            <div>
+              <h3 class="feature__title">Odres Nuevos</h3>
+              <p class="feature__sub"><span data-l="en">Website for a Christian church in Jerez de la Frontera</span><span data-l="es">Web de una iglesia cristiana de Jerez de la Frontera</span></p>
+            </div>
+            <span class="status"><span data-l="en">In development</span><span data-l="es">En desarrollo</span></span>
+          </header>
+
+          <p class="feature__intro">
+            <span data-l="en">An informative website for newcomers and members alike: when and where the church meets, what happens each month and every Sunday's sermon. The home page is a 3D journey around a wooden cross on a hill at sunset that moves as you scroll.</span>
+            <span data-l="es">Una web informativa tanto para quien quiere conocer la iglesia como para quienes ya forman parte de ella: cuándo y dónde se reúnen, qué actividades hay cada mes y la predicación de cada domingo. La portada es un recorrido en 3D por una cruz de madera sobre una colina al atardecer, que avanza al bajar por la página.</span>
+          </p>
+
+          <!-- Vídeo de la web en el portátil y captura del móvil -->
+          <div class="media">
+            <figure class="media__main">
+              <video controls muted playsinline preload="none" poster="assets/odres-nuevos/poster.jpg">
+                <source src="assets/odres-nuevos/video-portatil.mp4" type="video/mp4">
+              </video>
+              <figcaption><span data-l="en">Walkthrough on a laptop</span><span data-l="es">Recorrido en el portátil</span></figcaption>
+            </figure>
+            <figure class="media__side">
+              <img src="assets/odres-nuevos/movil.jpg" alt="Calendar of activities on a phone" loading="lazy" width="540" height="1088">
+              <figcaption><span data-l="en">Calendar on a phone</span><span data-l="es">Agenda en el móvil</span></figcaption>
+            </figure>
+          </div>
+
+          <h4 class="h4"><span data-l="en">What it does</span><span data-l="es">Qué hace</span></h4>
+          <dl class="features">
+            <div>
+              <dt><span data-l="en">3D home page</span><span data-l="es">Portada en 3D</span></dt>
+              <dd><span data-l="en">The camera travels around the cross as you scroll, with its own framing for each section. A still image appears instantly while the 3D loads, and quality adapts to each device, phones included.</span><span data-l="es">La cámara recorre la cruz al bajar por la página, con un encuadre para cada apartado. Mientras carga el 3D se ve una imagen fija, y la calidad se adapta a cada equipo, también al móvil.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Sermons</span><span data-l="es">Predicaciones</span></dt>
+              <dd><span data-l="en">A carousel of the latest sermons that opens each video in a dialog, and a page with the whole YouTube archive, around 100, with a search that understands dates written in many ways.</span><span data-l="es">Un carrusel con las últimas predicaciones que abre cada vídeo en un recuadro, y una página con todo el archivo de YouTube, unas 100, con un buscador que entiende fechas escritas de muchas formas.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Calendar</span><span data-l="es">Agenda</span></dt>
+              <dd><span data-l="en">A monthly calendar with days coloured by type of activity. It opens full size to see each day's plan and move on to the next month.</span><span data-l="es">Un calendario del mes con los días marcados por tipo de actividad. Se abre en grande para ver cada día y pasar al mes siguiente.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">About, ministries and directions</span><span data-l="es">Quiénes somos, ministerios y cómo llegar</span></dt>
+              <dd><span data-l="en">A presentation of the church, each ministry with its own explanation and video, and the address with a Google Maps link and social media.</span><span data-l="es">Una presentación de la iglesia, cada ministerio con su explicación y su vídeo, y la dirección con enlace a Google Maps y a sus redes.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Accessible</span><span data-l="es">Accesible</span></dt>
+              <dd><span data-l="en">Works on phone, tablet and desktop, and can be used with only a keyboard or a screen reader.</span><span data-l="es">Funciona en móvil, tableta y ordenador, y se puede usar solo con teclado o con lector de pantalla.</span></dd>
+            </div>
+            <div>
+              <dt><span data-l="en">Private</span><span data-l="es">Respeta la privacidad</span></dt>
+              <dd><span data-l="en">No tracking cookies. YouTube videos load only when clicked, in privacy-enhanced mode, and the 3D, fonts and images are served from the site itself.</span><span data-l="es">Sin cookies de seguimiento. Los vídeos de YouTube solo se cargan al pulsarlos, en modo de privacidad mejorada, y el 3D, las fuentes y las imágenes se sirven desde la propia web.</span></dd>
+            </div>
+          </dl>
+
+          <div class="feature__foot">
+            <div>
+              <h4 class="h4"><span data-l="en">My role</span><span data-l="es">Mi papel</span></h4>
+              <ul class="next">
+                <li><span data-l="en">Planned the site and decide its design and features together with the church</span><span data-l="es">Planteé la web y decido su diseño y sus funciones junto con la iglesia</span></li>
+                <li><span data-l="en">Direct the development with Claude Code, reviewing every change and asking for fixes</span><span data-l="es">Dirijo el desarrollo con Claude Code, revisando cada cambio y pidiendo los arreglos</span></li>
+                <li><span data-l="en">Test it on real phones and computers</span><span data-l="es">La pruebo en móviles y ordenadores reales</span></li>
+                <li><span data-l="en">Manage versions with Git and GitHub</span><span data-l="es">Llevo el control de versiones con Git y GitHub</span></li>
+              </ul>
+            </div>
+            <div class="feature__meta">
+              <h4 class="h4"><span data-l="en">Built with</span><span data-l="es">Hecho con</span></h4>
+              <p><span data-l="en">HTML, CSS and JavaScript without frameworks, three.js (WebGL) and Node.js for maintenance scripts</span><span data-l="es">HTML, CSS y JavaScript sin frameworks, three.js (WebGL) y Node.js para las herramientas de mantenimiento</span></p>
+              <p class="small"><span data-l="en">Static site with no server or database. Photo textures from Poly Haven.</span><span data-l="es">Web estática, sin servidor ni base de datos. Texturas fotográficas de Poly Haven.</span></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== TRAYECTORIA ===== -->
+    <section class="section" id="journey">
+      <div class="wrap">
+        <h2 class="h2" data-reveal><span data-l="en">Experience and education</span><span data-l="es">Experiencia y formación</span></h2>
+        <div class="journey">
+          <div data-reveal>
+            <h3 class="h4"><span data-l="en">Experience</span><span data-l="es">Experiencia</span></h3>
+            <ol class="timeline">
+              <li>
+                <p class="timeline__date"><span data-l="en">Jun – Jul 2026</span><span data-l="es">jun – jul 2026</span></p>
+                <h4><span data-l="en">Telephone sales agent, DKV health insurance</span><span data-l="es">Agente comercial telefónico, seguros de salud DKV</span></h4>
+                <p><span data-l="en">Sold family health insurance by phone, answering customers' questions and objections.</span><span data-l="es">Venta telefónica de seguros de salud familiares, atendiendo dudas y objeciones de los clientes.</span></p>
+              </li>
+              <li>
+                <p class="timeline__date"><span data-l="en">Aug – Oct 2025</span><span data-l="es">ago – oct 2025</span></p>
+                <h4><span data-l="en">Technical support agent, Orange</span><span data-l="es">Agente de soporte técnico, Orange</span></h4>
+                <p><span data-l="en">Solved WiFi, mobile line and TV incidents by phone after an initial training course, and completed courses in occupational risk prevention and gender equality.</span><span data-l="es">Resolución telefónica de incidencias de WiFi, líneas móviles y televisión tras un curso de formación. Completé además los cursos de prevención de riesgos laborales y de sensibilización en igualdad de género.</span></p>
+              </li>
+              <li>
+                <p class="timeline__date"><span data-l="en">Jan – Jun 2023</span><span data-l="es">ene – jun 2023</span></p>
+                <h4><span data-l="en">Chess instructor, Sage British International School</span><span data-l="es">Monitor de ajedrez, Sage British International School</span></h4>
+                <p><span data-l="en">Taught beginner chess classes in English to primary school students in Jerez.</span><span data-l="es">Clases de ajedrez de iniciación en inglés para alumnos de primaria en Jerez.</span></p>
+              </li>
+            </ol>
+          </div>
+          <div data-reveal style="--d: .15s">
+            <h3 class="h4"><span data-l="en">Education</span><span data-l="es">Formación</span></h3>
+            <ol class="timeline">
+              <li>
+                <p class="timeline__date"><span data-l="en">2024 – present</span><span data-l="es">2024 – actualidad</span></p>
+                <h4><span data-l="en">Higher VET in Web Application Development</span><span data-l="es">CFGS Desarrollo de Aplicaciones Web</span></h4>
+                <p>CDP José Cabrera, Trebujena</p>
+              </li>
+              <li>
+                <p class="timeline__date">2021 – 2024</p>
+                <h4><span data-l="en">Bachillerato in Science and Technology</span><span data-l="es">Bachillerato científico-tecnológico</span></h4>
+                <p>Nuestra Señora del Pilar (Marianistas), Jerez de la Frontera</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="contact" id="contact">
+      <!-- Casillas que se encienden y apagan al fondo (js/effects.js) -->
+      <div class="squares" id="squares" aria-hidden="true"></div>
+      <div class="wrap contact__inner">
+        <h2 class="h2 h2--light" data-reveal><span data-l="en">Let's talk</span><span data-l="es">Hablemos</span></h2>
+        <p class="contact__text" data-reveal>
+          <span data-l="en">I'm looking for internships and junior web development roles. Write to me and I'll reply within a couple of days.</span>
+          <span data-l="es">Busco prácticas y puestos de desarrollador web junior. Escríbeme y te respondo en un par de días.</span>
+        </p>
+        <ul class="avail" data-reveal>
+          <li><span data-l="en">Available immediately</span><span data-l="es">Disponibilidad total</span></li>
+          <li><span data-l="en">Driving licence</span><span data-l="es">Carnet de conducir</span></li>
+          <li><span data-l="en">Own car</span><span data-l="es">Coche propio</span></li>
+        </ul>
+        <a class="contact__mail" href="mailto:pg7daniel@gmail.com" data-reveal>pg7daniel@gmail.com</a>
+        <div class="contact__actions">
+          <button class="btn btn--line" id="copyEmail" type="button" data-email="pg7daniel@gmail.com">
+            <span data-l="en">Copy email</span><span data-l="es">Copiar correo</span>
+          </button>
+          <a class="btn btn--line" href="https://github.com/DanielPinteG-7" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="contact__status" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Daniel Pinteño Guerra</span>
+      <a href="#top"><span data-l="en">Back to top</span><span data-l="es">Volver arriba</span></a>
+    </div>
+  </footer>
+
+  <script src="js/board.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
