@@ -170,10 +170,11 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 }
 /* Cada línea del nombre sube desde detrás de una máscara */
 .hero__name .line { display: block; overflow: hidden; padding-bottom: .06em; }
+/* Blanco liso (sin degradado): así se lee aunque el navegador aplique su modo oscuro, como Samsung Internet */
 .hero__name .line > span {
   display: inline-block;
-  background: linear-gradient(180deg, #ffffff 30%, #b9c8dc 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: #ffffff;
+  text-shadow: 0 2px 30px rgba(111, 159, 216, .25);
 }
 .hero__role { color: var(--brass-light); font-weight: 600; font-size: 1.12rem; margin-bottom: 14px; }
 .hero__lead { color: var(--muted); font-size: 1.14rem; max-width: 33em; margin-bottom: 36px; }
