@@ -32,6 +32,9 @@
       polvo.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.4, v: Math.random() * 0.012 + 0.004 });
     }
 
+    let horizonteMovil = 0;
+    const juego = document.querySelector(".game");
+
     function ajustarTamano() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       ancho = hero.clientWidth;
@@ -39,12 +42,15 @@
       canvas.width = Math.round(ancho * dpr);
       canvas.height = Math.round(alto * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (juego) horizonteMovil = juego.getBoundingClientRect().top - hero.getBoundingClientRect().top - 40;
     }
 
     function dibujar(segundos) {
       ctx.clearRect(0, 0, ancho, alto);
 
-      const horizonte = alto * 0.5;
+      // En pantallas estrechas la portada es muy alta (texto y debajo el tablero):
+      // el horizonte se pone justo encima del tablero para que el suelo se vea detrás
+      const horizonte = ancho > 900 ? alto * 0.5 : horizonteMovil;
       const focal = Math.max(ancho, 700) * 0.85;
       const alturaCamara = 1.5;
       ratonSuave += (ratonX - ratonSuave) * 0.04;
@@ -219,6 +225,16 @@
   } else {
     aparecer.forEach(function (el) { el.classList.add("is-in"); });
   }
+
+  // Botón "ver todas las funciones" (solo visible en móvil)
+  document.querySelectorAll(".more").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      const lista = boton.previousElementSibling; // el <dl class="features"> de encima
+      lista.classList.add("is-open");
+      boton.setAttribute("aria-expanded", "true");
+      boton.hidden = true;
+    });
+  });
 
   // ---------- 5) Foco de luz en las tarjetas ----------
   if (conRaton) {

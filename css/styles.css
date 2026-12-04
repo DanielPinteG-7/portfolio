@@ -36,13 +36,17 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   background-color: var(--bg);
-  /* Fondo con luces suaves de color (no un color plano) */
-  background-image:
-    radial-gradient(1100px 700px at 110% 15%, rgba(38, 88, 139, .28), transparent 60%),
-    radial-gradient(900px 600px at -10% 55%, rgba(38, 88, 139, .18), transparent 60%),
-    radial-gradient(800px 500px at 80% 95%, rgba(212, 169, 76, .07), transparent 60%);
-  background-attachment: fixed;
   overflow-x: hidden;
+}
+/* Fondo con luces suaves de color (no un color plano).
+   Va en una capa fija aparte porque los móviles ignoran "background-attachment: fixed". */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -10; pointer-events: none;
+  background:
+    radial-gradient(70vmax 50vmax at 105% 10%, rgba(38, 88, 139, var(--glow-1, .3)), transparent 65%),
+    radial-gradient(60vmax 45vmax at -10% 60%, rgba(38, 88, 139, var(--glow-2, .2)), transparent 65%),
+    radial-gradient(50vmax 35vmax at 85% 100%, rgba(212, 169, 76, var(--glow-3, .08)), transparent 65%);
 }
 /* Grano fino encima de todo para dar textura */
 body::after {
@@ -410,6 +414,15 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 .media__side img { height: auto; aspect-ratio: 16 / 27; object-fit: cover; object-position: center 70%; }
 .media figcaption { font-size: .85rem; color: var(--faint); margin-top: 10px; }
 
+/* Botón "ver todas las funciones": solo en móvil */
+.more[hidden] { display: none !important; }
+.more {
+  display: none;
+  margin: -24px 0 44px; padding: 10px 18px; border-radius: 10px; cursor: pointer;
+  background: rgba(255, 255, 255, .04); color: var(--brass-light);
+  border: 1px solid rgba(212, 169, 76, .4); font: 600 .9rem var(--font);
+}
+
 /* ---------- Trayectoria ---------- */
 .journey { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
 .timeline { position: relative; list-style: none; margin: 0; padding: 0; }
@@ -482,7 +495,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 /* ---------- Tablet ---------- */
 @media (max-width: 900px) {
   .hero { min-height: 0; padding: 56px 0 80px; }
-  .hero::after { background: linear-gradient(180deg, rgba(11, 20, 36, .85) 0%, rgba(11, 20, 36, .55) 50%, var(--bg) 100%); }
+  .hero::after { background: linear-gradient(180deg, rgba(11, 20, 36, .7) 0%, rgba(11, 20, 36, .25) 40%, rgba(11, 20, 36, .1) 85%, var(--bg) 100%); }
   .hero__grid, .about, .journey, .feature__foot { grid-template-columns: 1fr; gap: 48px; }
   .game { justify-self: start; }
   .section { padding: 88px 0; }
@@ -494,7 +507,20 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
+  /* En el móvil todo un poco más claro: las pantallas pequeñas se ven más oscuras */
+  :root {
+    --bg: #0f1b2f;
+    --muted: #b2bfd1;
+    --faint: #8393aa;
+    --panel: rgba(255, 255, 255, .06);
+    --glow-1: .5;
+    --glow-2: .38;
+    --glow-3: .12;
+  }
   body { font-size: 16px; }
+  .feature { background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .035)); }
+  .figures li { background: rgba(255, 255, 255, .05); }
+  .contact { background: linear-gradient(180deg, transparent, rgba(10, 18, 32, .6) 30%); }
   .wrap { padding: 0 16px; }
   .nav { display: none; }
   .lang { margin-left: auto; }
@@ -506,8 +532,17 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
   .skills__row { grid-template-columns: 1fr; gap: 2px; }
   .h2::after { display: none; }
   .ticker li { font-size: 1.1rem; }
-  .board { box-shadow: 0 0 0 1px rgba(212, 169, 76, .55), 0 0 0 7px rgba(15, 27, 48, .9), 0 24px 50px -16px rgba(0, 0, 0, .7); }
-  .squares span { width: 44px; height: 44px; }
+  .board { box-shadow: 0 0 0 1px rgba(212, 169, 76, .55), 0 0 0 7px rgba(15, 27, 48, .9), 0 24px 50px -16px rgba(0, 0, 0, .7), 0 0 80px -10px rgba(111, 159, 216, .35); }
+  .section { padding: 72px 0; }
+  .h2 { margin-bottom: 32px; }
+  /* En móvil solo se ven 3 funciones hasta pulsar "ver todas" */
+  .features { margin-bottom: 40px; }
+  .features:not(.is-open) > div:nth-child(n+4) { display: none; }
+  .more { display: inline-flex; }
+  /* Casillas del contacto más suaves para que no parezcan fallos */
+  .squares { opacity: .45; }
+  .squares span { width: 40px; height: 40px; border-radius: 3px; }
+  .contact { padding: 88px 0 80px; }
   .footer__inner { flex-direction: column; }
 }
 
